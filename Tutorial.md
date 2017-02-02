@@ -76,9 +76,9 @@ ccwt.render_png('size_w.png', ccwt.RAINBOW_WALLPAPER, 0.0, fourier_transformed_s
 ## Using logarithmic intensity
 Logarithmic intensity rendering can sharpen the edges.
 
-<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/render_mode_5.png" width="256" />
-<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/logarithmic_intensity_m.png" width="256" />
-<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/logarithmic_intensity_l.png" width="256" />
+<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/render_mode_5.png" width="200" />
+<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/logarithmic_intensity_m.png" width="200" />
+<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/logarithmic_intensity_l.png" width="200" />
 
 And also be used to invert the result.
 
@@ -116,9 +116,10 @@ ccwt.render_png('padding_1.png', ccwt.EQUIPOTENTIAL, 0.0, fourier_transformed_si
 
 ## Adjusting Deviation
 Values near zero have better frequency resolution, values towards infinity have better time resolution.
-<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/deviation_l.png" width="256" />
-<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/render_mode_4.png" width="256" />
-<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/deviation_h.png" width="256" />
+
+<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/deviation_l.png" width="200" />
+<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/render_mode_4.png" width="200" />
+<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/deviation_h.png" width="200" />
 
 ```python
 frequency_band = ccwt.frequency_band(height, frequency_range, 0.0, 0.0, 1.0/5.0)

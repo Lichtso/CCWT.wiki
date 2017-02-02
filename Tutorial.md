@@ -1,7 +1,3 @@
-# Tutorial
-For the documentation and installation guide [see project page](https://github.com/Lichtso/CCWT).
-
-
 ## Render Modes
 
 ### REAL_GRAYSCALE

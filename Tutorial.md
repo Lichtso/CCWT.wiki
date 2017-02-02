@@ -1,35 +1,25 @@
 ## Render Modes
 
-### REAL_GRAYSCALE
-Only the real part is shown.
+<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/render_mode_0.png" width="256" />
+<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/render_mode_1.png" width="256" />
 
-![render_mode=0](https://raw.githubusercontent.com/Lichtso/CCWT/gallery/render_mode_0.png)
+<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/render_mode_2.png" width="256" />
+<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/render_mode_3.png" width="256" />
 
-### IMAGINARY_GRAYSCALE
-Only the imaginary part is shown.
+<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/render_mode_4.png" width="256" />
+<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/render_mode_5.png" width="256" />
 
-![render_mode=1](https://raw.githubusercontent.com/Lichtso/CCWT/gallery/render_mode_1.png)
+What you see above is a spectrogram with X-axis linear time and Y-axis linear frequency scales.
+It shows three waves: A constant low frequency, a constant high frequency and one with a frequency that rises linearly.
+Together they form a Z because each line is the result of one input wave.
 
-### AMPLITUDE_GRAYSCALE
-Only the amplitude is shown.
-
-![render_mode=2](https://raw.githubusercontent.com/Lichtso/CCWT/gallery/render_mode_2.png)
-
-### PHASE_GRAYSCALE
-Only the phase is shown.
-
-![render_mode=3](https://raw.githubusercontent.com/Lichtso/CCWT/gallery/render_mode_3.png)
-
-### EQUIPOTENTIAL
-Only the amplitude is shown and mapped to the physical energy level of different colors.
-So red is low, green is in the middle and blue is high.
-
-![render_mode=4](https://raw.githubusercontent.com/Lichtso/CCWT/gallery/render_mode_4.png)
-
-### RAINBOW_WALLPAPER
-Phase is modeled as the colors hue and the amplitude is the colors brightness.
-
-![render_mode=5](https://raw.githubusercontent.com/Lichtso/CCWT/gallery/render_mode_5.png)
+The following render modes are supported:
+- REAL_GRAYSCALE: Only the real part is shown.
+- IMAGINARY_GRAYSCALE: Only the imaginary part is shown.
+- AMPLITUDE_GRAYSCALE: Only the amplitude is shown.
+- PHASE_GRAYSCALE: Only the phase is shown.
+- EQUIPOTENTIAL: Only the amplitude is shown and mapped to the physical energy level of different colors. So red is low, green is in the middle and blue is high.
+- RAINBOW_WALLPAPER: Phase is modeled as the colors hue and the amplitude is the colors brightness.
 
 
 ```python
@@ -40,7 +30,7 @@ width = 512
 border = 64
 enable_complex = True
 
-def generateWave(frequency_range, frequency_offset):
+def generate_wave(frequency_range, frequency_offset):
     phases = numpy.zeros(width)
     for t in range(0, width):
         phases[t] = (frequency_range*t/width+frequency_offset)*(math.pi*2.0*t/width)
@@ -54,7 +44,7 @@ def generateWave(frequency_range, frequency_offset):
 
 frequency_range = height*0.25
 frequency_band = ccwt.frequency_band(height, frequency_range)
-signal = generateWave(frequency_range*0.5, 0.0)+generateWave(0.0, frequency_range*0.09375)+generateWave(0.0, frequency_range*(1.0-0.09375))
+signal = generate_wave(frequency_range*0.5, 0.0)+generate_wave(0.0, frequency_range*0.09375)+generate_wave(0.0, frequency_range*(1.0-0.09375))
 fourier_transformed_signal = ccwt.fft(signal)
 
 for render_mode in range(0, 6):
@@ -67,10 +57,10 @@ If you would downsample the input you would loose the high frequencies
 and if you would downsample the output you would waste lots of computational power.
 But this library supports downsampling in the middle of the process and lets you keep high frequencies while saving computational power.
 
-![reduced height](https://raw.githubusercontent.com/Lichtso/CCWT/gallery/size_h.png)
+<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/size_h.png" width="256" />
 
-![original size](https://raw.githubusercontent.com/Lichtso/CCWT/gallery/render_mode_5.png)
-![reduced width](https://raw.githubusercontent.com/Lichtso/CCWT/gallery/size_w.png)
+<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/render_mode_5.png" width="256" />
+<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/size_w.png" width="128" />
 
 ```python
 frequency_band = ccwt.frequency_band(height/2, frequency_range)
@@ -86,12 +76,11 @@ ccwt.render_png('size_w.png', ccwt.RAINBOW_WALLPAPER, 0.0, fourier_transformed_s
 ## Using logarithmic intensity
 Logarithmic intensity rendering can sharpen the edges.
 
-![reduced deviation](https://raw.githubusercontent.com/Lichtso/CCWT/gallery/logarithmic_intensity_m.png)
-![original deviation](https://raw.githubusercontent.com/Lichtso/CCWT/gallery/render_mode_5.png)
+<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/render_mode_5.png" width="256" />
+<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/logarithmic_intensity_m.png" width="256" />
+<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/logarithmic_intensity_l.png" width="256" />
 
 And also be used to invert the result.
-
-![increased deviation](https://raw.githubusercontent.com/Lichtso/CCWT/gallery/logarithmic_intensity_l.png)
 
 ```python
 fourier_transformed_signal = ccwt.fft(signal*2.0)
@@ -107,16 +96,15 @@ ccwt.render_png('logarithmic_intensity_l.png', ccwt.RAINBOW_WALLPAPER, 1.0/1.2, 
 ## Using Padding
 Because we are using fft to accelerate the convolutions both ends of a signal are connected and influence each other.
 
-![without padding](https://raw.githubusercontent.com/Lichtso/CCWT/gallery/padding_0.png)
+<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/padding_0.png" width="256" />
+<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/padding_1.png" width="256" />
 
 The easiest way to get rid of this effect is by adding some padding zeros in the input signal.
 This library can take care of adjusting all other parameters accordingly as well.
 
-![with padding](https://raw.githubusercontent.com/Lichtso/CCWT/gallery/padding_1.png)
-
 ```python
 border = 0
-signal = generateWave(frequency_range*0.5, 0.0)
+signal = generate_wave(frequency_range*0.5, 0.0)
 fourier_transformed_signal = ccwt.fft(signal)
 ccwt.render_png('padding_0.png', ccwt.EQUIPOTENTIAL, 0.0, fourier_transformed_signal, frequency_band, width)
 
@@ -127,10 +115,10 @@ ccwt.render_png('padding_1.png', ccwt.EQUIPOTENTIAL, 0.0, fourier_transformed_si
 
 
 ## Adjusting Deviation
-
-![reduced deviation](https://raw.githubusercontent.com/Lichtso/CCWT/gallery/deviation_l.png)
-![original deviation](https://raw.githubusercontent.com/Lichtso/CCWT/gallery/render_mode_4.png)
-![increased deviation](https://raw.githubusercontent.com/Lichtso/CCWT/gallery/deviation_h.png)
+Values near zero have better frequency resolution, values towards infinity have better time resolution.
+<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/deviation_l.png" width="256" />
+<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/render_mode_4.png" width="256" />
+<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/deviation_h.png" width="256" />
 
 ```python
 frequency_band = ccwt.frequency_band(height, frequency_range, 0.0, 0.0, 1.0/5.0)
@@ -144,7 +132,6 @@ ccwt.render_png('deviation_h.png', ccwt.EQUIPOTENTIAL, 0.0, fourier_transformed_
 
 
 ## Applying Different Frequency Bands
-
 When analyzing music we often want exponential frequency bands instead of linear ones like this:
 
 ![frequency_band_0](https://raw.githubusercontent.com/Lichtso/CCWT/gallery/frequency_band_0.png)

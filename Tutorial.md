@@ -48,7 +48,8 @@ signal = generate_wave(frequency_range*0.5, 0.0)+generate_wave(0.0, frequency_ra
 fourier_transformed_signal = ccwt.fft(signal)
 
 for render_mode in range(0, 6):
-    ccwt.render_png('render_mode_'+str(render_mode)+'.png', render_mode, 0.0, fourier_transformed_signal, frequency_band, width)
+    with open('render_mode_'+str(render_mode)+'.png', 'w') as outfile:
+        ccwt.render_png(outfile, render_mode, 0.0, fourier_transformed_signal, frequency_band, width)
 ```
 
 
@@ -64,12 +65,14 @@ But this library supports downsampling in the middle of the process and lets you
 
 ```python
 frequency_band = ccwt.frequency_band(height/2, frequency_range)
-ccwt.render_png('size_h.png', ccwt.RAINBOW_WALLPAPER, 0.0, fourier_transformed_signal, frequency_band, width)
+with open('size_h.png', 'w') as outfile:
+    ccwt.render_png(outfile, ccwt.RAINBOW_WALLPAPER, 0.0, fourier_transformed_signal, frequency_band, width)
 ```
 
 ```python
 frequency_band = ccwt.frequency_band(height, frequency_range)
-ccwt.render_png('size_w.png', ccwt.RAINBOW_WALLPAPER, 0.0, fourier_transformed_signal, frequency_band, width/2)
+with open('size_w.png', 'w') as outfile:
+    ccwt.render_png(outfile, ccwt.RAINBOW_WALLPAPER, 0.0, fourier_transformed_signal, frequency_band, width/2)
 ```
 
 
@@ -84,12 +87,14 @@ And also be used to invert the result.
 
 ```python
 fourier_transformed_signal = ccwt.fft(signal*2.0)
-ccwt.render_png('logarithmic_intensity_m.png', ccwt.RAINBOW_WALLPAPER, 1.2, fourier_transformed_signal, frequency_band, width)
+with open('logarithmic_intensity_m.png', 'w') as outfile:
+    ccwt.render_png(outfile, ccwt.RAINBOW_WALLPAPER, 1.2, fourier_transformed_signal, frequency_band, width)
 ```
 
 ```python
 fourier_transformed_signal = ccwt.fft(signal*2.0)
-ccwt.render_png('logarithmic_intensity_l.png', ccwt.RAINBOW_WALLPAPER, 1.0/1.2, fourier_transformed_signal, frequency_band, width)
+with open('logarithmic_intensity_l.png', 'w') as outfile:
+    ccwt.render_png(outfile, ccwt.RAINBOW_WALLPAPER, 1.0/1.2, fourier_transformed_signal, frequency_band, width)
 ```
 
 
@@ -106,11 +111,13 @@ This library can take care of adjusting all other parameters accordingly as well
 border = 0
 signal = generate_wave(frequency_range*0.5, 0.0)
 fourier_transformed_signal = ccwt.fft(signal)
-ccwt.render_png('padding_0.png', ccwt.EQUIPOTENTIAL, 0.0, fourier_transformed_signal, frequency_band, width)
+with open('padding_0.png', 'w') as outfile:
+    ccwt.render_png(outfile, ccwt.EQUIPOTENTIAL, 0.0, fourier_transformed_signal, frequency_band, width)
 
 padding = 32
 fourier_transformed_signal = ccwt.fft(signal, padding)
-ccwt.render_png('padding_1.png', ccwt.EQUIPOTENTIAL, 0.0, fourier_transformed_signal, frequency_band, width, padding)
+with open('padding_1.png', 'w') as outfile:
+    ccwt.render_png(outfile, ccwt.EQUIPOTENTIAL, 0.0, fourier_transformed_signal, frequency_band, width, padding)
 ```
 
 
@@ -123,12 +130,14 @@ Values near zero have better frequency resolution, values towards infinity have 
 
 ```python
 frequency_band = ccwt.frequency_band(height, frequency_range, 0.0, 0.0, 1.0/5.0)
-ccwt.render_png('deviation_l.png', ccwt.EQUIPOTENTIAL, 0.0, fourier_transformed_signal, frequency_band, width)
+with open('deviation_l.png', 'w') as outfile:
+    ccwt.render_png(outfile, ccwt.EQUIPOTENTIAL, 0.0, fourier_transformed_signal, frequency_band, width)
 ```
 
 ```python
 frequency_band = ccwt.frequency_band(height, frequency_range, 0.0, 0.0, 1.0*5.0)
-ccwt.render_png('deviation_h.png', ccwt.EQUIPOTENTIAL, 0.0, fourier_transformed_signal, frequency_band, width)
+with open('deviation_h.png', 'w') as outfile:
+    ccwt.render_png(outfile, ccwt.EQUIPOTENTIAL, 0.0, fourier_transformed_signal, frequency_band, width)
 ```
 
 
@@ -163,13 +172,15 @@ height = 500
 minimum_frequency = 44.0*length_in_seconds
 maximum_frequency = 5200.0*length_in_seconds
 frequency_band = ccwt.frequency_band(height, maximum_frequency-minimum_frequency, minimum_frequency) # Linear
-ccwt.render_png('frequency_band_0.png', ccwt.AMPLITUDE_GRAYSCALE, 0.0, ccwt.fft(signal), frequency_band, int(length_in_seconds*pixels_per_second))
+with open('frequency_band_0.png', 'w') as outfile:
+    ccwt.render_png(outfile, ccwt.AMPLITUDE_GRAYSCALE, 0.0, ccwt.fft(signal), frequency_band, int(length_in_seconds*pixels_per_second))
 
 frequency_base = 2.0 # Each octave doubles the frequency
 minimum_octave = math.log(minimum_frequency)/math.log(frequency_base)
 maximum_octave = math.log(maximum_frequency)/math.log(frequency_base)
 frequency_band = ccwt.frequency_band(height, maximum_octave-minimum_octave, minimum_octave, frequency_base) # Exponential
-ccwt.render_png('frequency_band_2.png', ccwt.AMPLITUDE_GRAYSCALE, 0.0, ccwt.fft(signal), frequency_band, int(length_in_seconds*pixels_per_second))
+with open('frequency_band_2.png', 'w') as outfile:
+    ccwt.render_png(outfile, ccwt.AMPLITUDE_GRAYSCALE, 0.0, ccwt.fft(signal), frequency_band, int(length_in_seconds*pixels_per_second))
 ```
 
 
@@ -204,6 +215,7 @@ Keep in mind:
 
 ```python
 fourier_transformed_signal = ccwt.fft(signal, padding, thread_count)
-ccwt.render_png('out.png', ccwt.AMPLITUDE_GRAYSCALE, 0.0, fourier_transformed_signal, frequency_band, width, padding, thread_count)
+with open('out.png', 'w') as outfile:
+    ccwt.render_png(outfile, ccwt.AMPLITUDE_GRAYSCALE, 0.0, fourier_transformed_signal, frequency_band, width, padding, thread_count)
 ccwt.numeric_output(fourier_transformed_signal, frequency_band, width, padding, thread_count)
 ```

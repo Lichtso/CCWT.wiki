@@ -5,10 +5,9 @@ It shows three waves: A constant low frequency, a constant high frequency and on
 
 <img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/0_0.png" width="256" />
 <img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/0_1.png" width="256" />
-
 <img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/0_2.png" width="256" />
-<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/0_3.png" width="256" />
 
+<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/0_3.png" width="256" />
 <img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/0_4.png" width="256" />
 <img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/0_5.png" width="256" />
 
@@ -22,9 +21,7 @@ The following color schemes are supported:
 
 <img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/0_2.png" width="256" />
 <img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/1_3.png" width="256" />
-
 <img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/2_2.png" width="256" />
-<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/3_3.png" width="256" />
 
 The following synchrosqueeze modes are supported:
 - IDENTITY: Deactivates synchrosqueeze

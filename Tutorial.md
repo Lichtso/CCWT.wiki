@@ -1,5 +1,8 @@
 ## Render Modes
 
+What you see here is a spectrogram with X-axis linear time and Y-axis linear frequency scales.
+It shows three waves: A constant low frequency, a constant high frequency and one with a frequency that falls linearly.
+
 <img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/0_0.png" width="256" />
 <img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/0_1.png" width="256" />
 
@@ -9,10 +12,6 @@
 <img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/0_4.png" width="256" />
 <img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/0_5.png" width="256" />
 
-What you see above is a spectrogram with X-axis linear time and Y-axis linear frequency scales.
-It shows three waves: A constant low frequency, a constant high frequency and one with a frequency that rises linearly.
-Together they form a Z because each line is the result of one input wave.
-
 The following color schemes are supported:
 - REAL_GRAYSCALE: Only the real part is shown.
 - IMAGINARY_GRAYSCALE: Only the imaginary part is shown.
@@ -21,6 +20,19 @@ The following color schemes are supported:
 - EQUIPOTENTIAL: Only the amplitude is shown and mapped to the physical energy level of different colors. So red is low, green is in the middle and blue is high.
 - RAINBOW_WALLPAPER: Phase is modeled as the colors hue and the amplitude is the colors brightness.
 
+<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/0_2.png" width="256" />
+<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/1_3.png" width="256" />
+
+<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/2_2.png" width="256" />
+<img src="https://raw.githubusercontent.com/Lichtso/CCWT/gallery/3_3.png" width="256" />
+
+The following synchrosqueeze modes are supported:
+- IDENTITY: Deactivates synchrosqueeze
+- DERIVATIVE_QUOTIENT: Intermediate output of synchrosqueeze
+- NEAREST_SAMPLE: Activates synchrosqueeze with nearest sampling filter
+- LINEAR_SAMPLE: Activates synchrosqueeze with linear sampling filter
+
+## Example
 
 ```python
 import ccwt, numpy, math

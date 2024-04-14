@@ -26,6 +26,7 @@ The following color schemes are supported:
 The following synchrosqueeze modes are supported:
 - IDENTITY: Deactivates synchrosqueeze
 - DERIVATIVE_QUOTIENT: Intermediate output of synchrosqueeze
+- SOBEL: Activates synchrosqueeze with a sobel edge filter
 - NEAREST_SAMPLE: Activates synchrosqueeze with nearest sampling filter
 - LINEAR_SAMPLE: Activates synchrosqueeze with linear sampling filter
 
